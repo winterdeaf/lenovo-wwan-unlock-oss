@@ -1,0 +1,13 @@
+[Unit]
+Description=Install Lenovo SAR/DPR tables into Quectel WWAN modem
+After=ModemManager.service
+Wants=ModemManager.service
+
+[Service]
+Type=oneshot
+# give ModemManager/mbim-proxy time to probe the modem
+ExecStartPre=/bin/sleep 15
+ExecStart=/usr/bin/python3 /opt/quectel-sar/quectel_sar.py apply --sar /opt/quectel-sar/sar_config_files.tar.gz
+
+[Install]
+WantedBy=multi-user.target
